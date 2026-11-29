@@ -342,7 +342,7 @@
       <div class="sec"><h2>오늘 할 일</h2><span class="side" id="todaySide"></span></div>
       <div class="card" id="todayList"></div>
 
-      <div class="sec"><h2>프로젝트 7</h2><button class="linkbtn" data-act="goto" data-tab="projects">관리 ›</button></div>
+      <div class="sec"><h2 id="projOverviewTitle">프로젝트 8</h2><button class="linkbtn" data-act="goto" data-tab="projects">관리 ›</button></div>
       <div class="card" id="projOverview"></div>
 
       <p class="foot">수치는 2026-11-27 12:30(체험단)·13:40(공모전) 실측입니다. 예상·기대값은 확정이 아닙니다. 주소·계좌·연락처는 저장하지 않습니다.<br>iPhone Safari에서 공유 → ‘홈 화면에 추가’로 앱처럼 사용할 수 있습니다.</p>
@@ -1934,6 +1934,7 @@
   }
 
   function paintProjectsOverview() {
+    setText('projOverviewTitle', '프로젝트 ' + DB.projects.length);
     document.getElementById('projOverview').innerHTML = DB.projects.map(function (p) {
       var d = p.deadline ? ddLabel(p.deadline) : '';
       return '<div class="arow" data-act="open-project" data-id="' + p.id + '" style="cursor:pointer">' +
