@@ -193,12 +193,12 @@
   .btns .btn{flex:1}
 
   /* sheet */
-  .sheet-wrap{position:fixed;inset:0;z-index:60;background:rgba(20,24,30,.42);opacity:0;pointer-events:none;transition:opacity .2s;display:flex;align-items:flex-end;justify-content:center}
-  .sheet-wrap.open{opacity:1;pointer-events:auto}
+  .sheet-wrap{position:fixed;inset:0;z-index:60;background:rgba(20,24,30,.42);opacity:0;pointer-events:none;visibility:hidden;transition:opacity .2s, visibility 0s .2s;display:flex;align-items:flex-end;justify-content:center}
+  .sheet-wrap.open{opacity:1;pointer-events:auto;visibility:visible;transition:opacity .2s, visibility 0s}
   .sheet{width:100%;max-width:540px;background:#fff;border-radius:24px 24px 0 0;max-height:92vh;max-height:92dvh;overflow-y:auto;-webkit-overflow-scrolling:touch;transform:translateY(24px);transition:transform .24s ease;padding:8px 20px calc(24px + env(safe-area-inset-bottom))}
   .sheet-wrap.open .sheet{transform:none}
   .grab{width:38px;height:4px;border-radius:99px;background:#DDE1E6;margin:4px auto 10px}
-  .sheet-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin:4px 0 10px}
+  .sheet-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin:0 0 8px;position:sticky;top:-8px;background:#fff;padding:6px 0 4px;z-index:4}
   .sheet-head h3{font-size:18px;font-weight:800;letter-spacing:-0.035em;margin:0;line-height:1.35}
   .close{width:34px;height:34px;border-radius:50%;border:0;background:#F2F4F6;color:var(--sub);font-size:15px;flex:none;line-height:1}
   .sheet-sub{font-size:12px;color:var(--sub);margin:-4px 0 12px;line-height:1.5}
@@ -2545,10 +2545,19 @@
     var parts = [];
     if (m.received) parts.push('실제 ' + money(m.received));
     if (m.confirmed) parts.push('확정 ' + money(m.confirmed));
-    if (m.wait) parts.push('대기 ' + money(m.wait));
+    if (m.wait) parts.push((p.pendingEst ? '≈' : '') + '대기 ' + money(m.wait));
     if (p.goods) parts.push('현물 ' + money(p.goods));
     if (p.points) parts.push('포인트 ' + money(p.points) + 'P');
     return parts.length ? parts.join(' · ') : '수익 없음';
+  }
+  function projectHighlight(p) {
+    var m = projMoney(p);
+    if (m.received) return money(m.received) + '원';
+    if (m.confirmed) return '확정 ' + money(m.confirmed);
+    if (m.wait) return (p.pendingEst ? '≈' : '') + '대기 ' + money(m.wait);
+    if (p.goods) return '현물 ' + money(p.goods);
+    if (p.points) return money(p.points) + 'P';
+    return '—';
   }
   function projectRow(p) {
     var d = p.deadline ? diffDays(p.deadline) : null;
@@ -2603,7 +2612,7 @@
     setText('heroGoal', '목표 ' + money(min) + '~' + money(max) + '원');
     setText('heroPct', pctText(pct));
     var bar = $('#heroBar');
-    if (bar) bar.style.width = Math.min(100, pct) + '%';
+    if (bar) bar.style.width = (monthRec > 0 ? Math.max(2, Math.min(100, pct)) : 0) + '%';
     setText('heroConf', (t.confirmed.est ? '≈' : '') + money(t.confirmed.amt) + '원');
     setText('heroAppr', (t.approval.est ? '≈' : '') + money(t.approval.amt) + '원');
     setText('heroWait', (t.awaiting.est ? '≈' : '') + money(t.awaiting.amt) + '원');
@@ -2621,7 +2630,8 @@
     if (t.unknown.received) keys.push('unknown');
 
     var bar = '';
-    if (total > 0) {
+    var withMoney = keys.filter(function (k) { return t[k].received > 0; }).length;
+    if (total > 0 && withMoney > 1) {
       bar = '<div class="pbar">' + keys.map(function (k) {
         var w = t[k].received / total * 100;
         return w > 0 ? '<i style="width:' + w + '%;background:' + PERF[k].color + '"></i>' : '';
@@ -2767,16 +2777,28 @@
       : '프로젝트 단위 금액은 마감일이 있는 달에 표시합니다.');
   }
 
+  function summaryCounts(p) {
+    var s = String(p.summary || '');
+    var a = s.match(/([\d,]+)\s*건\s*신청/);
+    var w = s.match(/선정\s*([\d,]+)\s*건/);
+    return {
+      applied: a ? Number(a[1].replace(/,/g, '')) : null,
+      win: w ? Number(w[1].replace(/,/g, '')) : null
+    };
+  }
   function selectionStats(p) {
     var st = { win: 0, lose: 0, wait: 0, cancel: 0 };
     if (p.id !== 'p2') return null;
-    DB.apps.forEach(function (a) { st[a.st] = (st[a.st] || 0) + 1; });
+    (DB.apps || []).forEach(function (a) { st[a.st] = (st[a.st] || 0) + 1; });
     var decided = st.win + st.lose;
+    var sc = summaryCounts(p);
+    var applied = sc.applied != null ? sc.applied : sumBy(DB.platforms || [], function (x) { return x.a; });
+    var win = sc.win != null ? sc.win : sumBy(DB.platforms || [], function (x) { return x.w; });
     return {
       win: st.win, lose: st.lose, wait: st.wait, cancel: st.cancel, decided: decided,
       rate: decided > 0 ? st.win / decided * 100 : null,
-      totalApplied: sumBy(DB.platforms, function (x) { return x.a; }),
-      totalWin: sumBy(DB.platforms, function (x) { return x.w; })
+      totalApplied: applied, totalWin: win,
+      platformApplied: sumBy(DB.platforms || [], function (x) { return x.a; })
     };
   }
 
@@ -2802,7 +2824,7 @@
       var open = (s.m.received + s.time > 0) ? ' open' : '';
       return '<details class="pcard"' + open + '>' +
         '<summary><div class="sum-l"><b>' + esc(p.no) + ' ' + esc(p.name) + '</b><span>' + esc(p.status) + '</span></div>' +
-        '<span class="sum-r">' + (s.m.received ? money(s.m.received) + '원' : (s.m.confirmed ? '확정 ' + money(s.m.confirmed) : '<span class="na">0원</span>')) + ' ⌄</span></summary>' +
+        '<span class="sum-r">' + projectHighlight(p) + ' <span style="color:var(--faint);font-weight:400">⌄</span></span></summary>' +
         '<div class="grid2">' +
           '<div><span>투입 시간</span><b>' + timeTxt + '</b></div>' +
           '<div><span>순수익 (입금−비용)</span><b>' + money(s.net) + '원</b></div>' +
@@ -2858,7 +2880,14 @@
         '<span style="font-size:11.5px;color:var(--sub)">' + p.a + '건 신청 · ' + (p.w ? '<b style="color:var(--ink2)">' + p.w + '건 선정</b>' : '0건') + '</span></div>' +
         '<div class="bar" style="height:6px;margin-top:7px"><i style="width:' + w + '%"></i></div></div>';
     }).join('') +
-      '<p class="note">합계 ' + money(sumBy(DB.platforms, function (x) { return x.a; })) + '건 신청 · ' + sumBy(DB.platforms, function (x) { return x.w; }) + '건 선정 (' + pctText(sumBy(DB.platforms, function (x) { return x.a; }) > 0 ? sumBy(DB.platforms, function (x) { return x.w; }) / sumBy(DB.platforms, function (x) { return x.a; }) * 100 : 0) + ')</p>';
+      (function () {
+        var p2 = projectByNo('P-002');
+        var sc = p2 ? summaryCounts(p2) : { applied: null, win: null };
+        var applied = sc.applied != null ? sc.applied : sumBy(DB.platforms || [], function (x) { return x.a; });
+        var win = sc.win != null ? sc.win : sumBy(DB.platforms || [], function (x) { return x.w; });
+        var pf = sumBy(DB.platforms || [], function (x) { return x.a; });
+        return '<p class="note">누적 ' + money(applied) + '건 신청 · ' + win + '건 선정 (' + pctText(applied > 0 ? win / applied * 100 : 0) + '). 플랫폼별 내역 합계는 ' + money(pf) + '건이에요.</p>';
+      })();
   }
 
   function paintWork() {
@@ -3037,7 +3066,7 @@
           '<div><span>선정률</span><b>' + pctText(sel.totalApplied ? sel.totalWin / sel.totalApplied * 100 : 0) + '</b></div>' +
           '<div><span>발표 대기</span><b>' + sel.wait + '건</b></div>' +
         '</div>' +
-        '<p class="note">플랫폼 합계 기준. 결과 확정 ' + sel.decided + '건만 보면 선정률 ' + pctText(sel.rate) + '예요.</p>' +
+        '<p class="note">누적 신청은 일일 집계 기준(플랫폼별 내역 합계 ' + money(sel.platformApplied) + '건). 결과 확정 ' + sel.decided + '건만 보면 선정률 ' + pctText(sel.rate) + '예요.</p>' +
         reviewBlock() + reportersBlock() + appsBlock() + '</div>';
     }
 
