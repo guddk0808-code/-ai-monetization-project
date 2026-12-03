@@ -83,6 +83,7 @@
   .hero-stats{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;margin-top:18px;padding-top:16px;border-top:1px solid var(--line2)}
   .hero-stats span{display:block;font-size:11px;color:var(--sub);margin-bottom:3px;font-weight:500}
   .hero-stats b{font-size:14px;font-weight:800;letter-spacing:-0.03em;font-variant-numeric:tabular-nums}
+  .hero-stats small{display:block;font-size:10px;color:var(--faint);font-weight:600;margin-top:2px;font-variant-numeric:tabular-nums}
   .hero-goods{display:flex;justify-content:space-between;align-items:center;margin-top:12px;padding:10px 12px;background:#F7F8FA;border-radius:12px;font-size:12px;color:var(--sub)}
   .hero-goods b{font-size:12.5px;color:var(--ink2);font-weight:700}
   .hint{font-size:11px;color:var(--muted);margin-top:12px;line-height:1.5}
@@ -314,7 +315,7 @@
         <div class="hero-stats">
           <div><span>지급 확정</span><b id="heroConf">0원</b></div>
           <div><span>승인 대기</span><b id="heroAppr">0원</b></div>
-          <div><span>입찰·공모 대기</span><b id="heroWait">0원</b></div>
+          <div><span>입찰·공모 대기</span><b id="heroWait">0원</b><small id="heroWaitSub"></small></div>
         </div>
         <div class="hero-goods"><span>현물 혜택</span><b id="heroGoods">물품 0원 · 포인트 0P</b></div>
         <p class="hint" id="heroHint">지급 확정·대기 금액은 목표 달성률에 넣지 않아요.</p>
@@ -375,6 +376,9 @@
         </div>
         <p class="note" id="monthNote"></p>
       </div>
+
+      <div class="sec"><h2>입찰 현황</h2><span class="side">원화 집계 제외</span></div>
+      <div class="card" id="bidBox"></div>
 
       <div class="sec"><h2>프로젝트별 분석</h2><span class="side">데이터 없으면 —</span></div>
       <div class="card" id="projAnalysis"></div>
@@ -447,8 +451,8 @@
 {
   "version": 1,
   "app": "AI 수익화 프로젝트",
-  "updated": "2026-12-03T13:55:00+09:00",
-  "updatedLabel": "2026-12-03 13:55",
+  "updated": "2026-12-03T14:20:00+09:00",
+  "updatedLabel": "2026-12-03 14:20",
   "goal": {
     "min": 100000,
     "max": 200000
@@ -640,24 +644,28 @@
     {
       "id": "p10",
       "no": "P-010",
-      "name": "trybounty.ai 유료 과제 (인도 물류사 매출 조사)",
+      "name": "trybounty.ai — 인도 상장 물류사 10곳 매출 조사",
       "cat": "입찰",
       "status": "입찰 대기",
-      "tone": "green",
-      "summary": "$5 과제 입찰 완료 · 의뢰인 수락·에스크로 대기",
+      "tone": "violet",
+      "summary": "$5.00 입찰 · 의뢰인 수락(에스크로) 대기",
       "next": "의뢰인 수락 확인 → 3시간 제한 내 XLSX 제출",
       "deadline": "",
       "actual": 0,
       "expected": 0,
-      "pending": 7000,
+      "pending": 0,
       "pendingStage": "awaiting",
-      "pendingEst": true,
       "goods": 0,
       "points": 0,
       "ev": 0,
       "performer": "auto",
-      "memo": "12/03 13:13 입찰($5.00) · AI가 10개사 FY2025-26 공시 대조·자체검증 완료 · 수락 전 금액은 환율 추정(≈7,000원)이며 집계는 대기 단계로만 표시. Stripe 신분증·계좌 연결은 보류.",
-      "link": "https://trybounty.ai/"
+      "memo": "12/03 13:13 입찰($5.00, Collecting bids). AI가 10개사 FY2025-26 공시 원문 대조·자체검증까지 완료. 수락 전 금액은 입찰 대기로만 집계(KRW 환산·목표 달성률 제외). Stripe 신분증·계좌 연결은 보류.",
+      "link": "https://trybounty.ai/",
+      "bidUsd": 5.0,
+      "bidId": "p17bvr5ygasx60ab8a7dw3g18n8kcdnn",
+      "bidState": "Collecting bids",
+      "bids": 1,
+      "accepted": 0
     },
     {
       "id": "p11",
@@ -678,6 +686,84 @@
       "performer": "assisted",
       "memo": "12/03 형아 님 지시로 판매 준비·크몽 심사 제출 중단. 상품 #888816은 임시저장 유지, 실습01만 새로 설계한 상태.",
       "link": ""
+    },
+    {
+      "id": "p12",
+      "no": "P-012",
+      "cat": "입찰",
+      "status": "입찰 대기",
+      "tone": "violet",
+      "deadline": "",
+      "actual": 0,
+      "expected": 0,
+      "pending": 0,
+      "goods": 0,
+      "points": 0,
+      "ev": 0,
+      "performer": "auto",
+      "link": "https://trybounty.ai/",
+      "name": "trybounty.ai — 3T 모델 추론 제공사·비용 비교",
+      "summary": "$35.00 입찰 · 의뢰인 수락 대기",
+      "next": "의뢰인 수락 확인 → 요구사항(제공사·요금·출처) 정리 후 제출",
+      "memo": "3T(Third Intelligence) 모델 추론 제공사·비용 비교 과제. 상태 Collecting bids. AI 독립 수행 · 수락 전 집계 제외.",
+      "pendingStage": "awaiting",
+      "bidUsd": 35.0,
+      "bidId": "p171h6khbnj5ahax315svs8th18kdsrn",
+      "bidState": "Collecting bids",
+      "bids": 1,
+      "accepted": 0
+    },
+    {
+      "id": "p13",
+      "no": "P-013",
+      "cat": "입찰",
+      "status": "입찰 대기",
+      "tone": "violet",
+      "deadline": "",
+      "actual": 0,
+      "expected": 0,
+      "pending": 0,
+      "goods": 0,
+      "points": 0,
+      "ev": 0,
+      "performer": "auto",
+      "link": "https://trybounty.ai/",
+      "name": "trybounty.ai — 포트폴리오 와이어프레임 제작",
+      "summary": "$17.00 입찰 · 의뢰인 수락 대기",
+      "next": "의뢰인 수락 확인 → 와이어프레임 제작·검수 후 제출",
+      "memo": "포트폴리오 와이어프레임 제작 과제. 상태 Collecting bids. AI 독립 수행 · 수락 전 집계 제외.",
+      "pendingStage": "awaiting",
+      "bidUsd": 17.0,
+      "bidId": "p17f6f6n0rhr20cbagacwmvfhx8kchhj",
+      "bidState": "Collecting bids",
+      "bids": 1,
+      "accepted": 0
+    },
+    {
+      "id": "p14",
+      "no": "P-014",
+      "cat": "입찰",
+      "status": "입찰 대기",
+      "tone": "violet",
+      "deadline": "",
+      "actual": 0,
+      "expected": 0,
+      "pending": 0,
+      "goods": 0,
+      "points": 0,
+      "ev": 0,
+      "performer": "auto",
+      "link": "https://trybounty.ai/",
+      "name": "trybounty.ai — 인도 웹개발 리드 5곳 발굴",
+      "summary": "$5.00 입찰 · 의뢰인 수락 대기",
+      "next": "의뢰인 수락 확인 → 리드 5곳 출처·연락처 정리 후 제출",
+      "memo": "인도 웹개발 리드 5곳 발굴 과제. 상태 Collecting bids. AI 독립 수행 · 수락 전 집계 제외.",
+      "pendingStage": "awaiting",
+      "bidUsd": 5.0,
+      "bidId": "p178em2qdvc4269scvqwrvxeh18kcmp0",
+      "bidState": "Collecting bids",
+      "bids": 1,
+      "accepted": 0
     }
   ],
   "reviews": [
@@ -2262,6 +2348,10 @@
     var v = Math.round(Number(n) || 0);
     return String(v).replace(/\B(?=(\d{3})+(?!\d))/g, ',');
   }
+  function usd(n) {
+    var v = Number(n) || 0;
+    return '$' + (v % 1 ? v.toFixed(2) : v);
+  }
   function hhmm(min) {
     min = Math.round(Number(min || 0));
     var h = Math.floor(min / 60), m = min % 60;
@@ -2435,6 +2525,16 @@
       points: sumBy(DB.projects, function (p) { return p.points; })
     };
   }
+  function bidTotals() {
+    var list = (DB.projects || []).filter(function (p) { return Number(p.bidUsd) > 0; });
+    return {
+      usd: sumBy(list, function (p) { return p.bidUsd; }),
+      count: list.length,
+      bids: sumBy(list, function (p) { return p.bids || 0; }),
+      accepted: sumBy(list, function (p) { return p.accepted || 0; }),
+      list: list
+    };
+  }
   function monthlyItems(key) {
     return moneyItems().filter(function (i) { return i.date && String(i.date).indexOf(key) === 0; });
   }
@@ -2546,6 +2646,7 @@
   function moneySummary(p) {
     var m = projMoney(p);
     var parts = [];
+    if (p.bidUsd) parts.push('입찰 ' + usd(p.bidUsd));
     if (m.received) parts.push('실제 ' + money(m.received));
     if (m.confirmed) parts.push('확정 ' + money(m.confirmed));
     if (m.wait) parts.push((p.pendingEst ? '≈' : '') + '대기 ' + money(m.wait));
@@ -2555,6 +2656,7 @@
   }
   function projectHighlight(p) {
     var m = projMoney(p);
+    if (p.bidUsd) return usd(p.bidUsd) + ' 입찰';
     if (m.received) return money(m.received) + '원';
     if (m.confirmed) return '확정 ' + money(m.confirmed);
     if (m.wait) return (p.pendingEst ? '≈' : '') + '대기 ' + money(m.wait);
@@ -2619,10 +2721,13 @@
     setText('heroConf', (t.confirmed.est ? '≈' : '') + money(t.confirmed.amt) + '원');
     setText('heroAppr', (t.approval.est ? '≈' : '') + money(t.approval.amt) + '원');
     setText('heroWait', (t.awaiting.est ? '≈' : '') + money(t.awaiting.amt) + '원');
+    var bids = bidTotals();
+    setText('heroWaitSub', bids.count ? '+ ' + usd(bids.usd) + ' · ' + bids.count + '건 입찰' : '');
     setText('heroGoods', '물품 ' + money(g.goods) + '원 · 포인트 ' + money(g.points) + 'P');
     var hint = '지급 확정·대기 금액은 목표 달성률에 넣지 않아요.';
     if (t.received.amt > monthRec) hint += ' 누적 실제 입금 ' + money(t.received.amt) + '원.';
     if (t.awaiting.est) hint += ' ≈ 표시는 환율 추정이에요.';
+    if (bids.count) hint += ' 달러 입찰 ' + usd(bids.usd) + '은 원화 합계와 따로 표시해요.';
     setText('heroHint', hint);
   }
 
@@ -2640,9 +2745,19 @@
         return w > 0 ? '<i style="width:' + w + '%;background:' + PERF[k].color + '"></i>' : '';
       }).join('') + '</div>';
     }
+    var bidByPerf = {};
+    (DB.projects || []).forEach(function (p) {
+      if (Number(p.bidUsd) > 0) {
+        var kk = PERF[p.performer] ? p.performer : 'unknown';
+        bidByPerf[kk] = (bidByPerf[kk] || 0) + Number(p.bidUsd);
+      }
+    });
     var rows = keys.map(function (k) {
       var p = PERF[k], v = t[k];
-      var sub = (v.confirmed || v.wait) ? '확정 ' + money(v.confirmed) + ' · 대기 ' + money(v.wait) : '&nbsp;';
+      var bits = [];
+      if (v.confirmed || v.wait) bits.push('확정 ' + money(v.confirmed) + ' · 대기 ' + money(v.wait));
+      if (bidByPerf[k]) bits.push('입찰 ' + usd(bidByPerf[k]));
+      var sub = bits.length ? bits.join(' · ') : '&nbsp;';
       return '<div class="perfrow"><div class="nm"><span class="sq" style="background:' + p.color + '"></span>' + p.label + '</div>' +
         '<div class="amt"><b>' + money(v.received) + '원</b><small>' + sub + '</small></div></div>';
     }).join('');
@@ -2682,7 +2797,7 @@
   }
 
   function paintHomeProjects() {
-    var order = { '입찰 대기': 0, '진행 중': 1, '지원 준비': 2, '접수 완료': 3, '제출 완료': 4, '확정': 5, '중단': 6, '보류': 7 };
+    var order = { '진행 중': 0, '입찰 대기': 1, '지원 준비': 2, '접수 완료': 3, '제출 완료': 4, '확정': 5, '중단': 6, '보류': 7 };
     var list = DB.projects.slice().sort(function (a, b) {
       var ra = order[a.status] == null ? 9 : order[a.status];
       var rb = order[b.status] == null ? 9 : order[b.status];
@@ -2818,33 +2933,80 @@
     return { time: time, net: net, hourly: hourly, payRate: payRate, m: m };
   }
 
+  function acceptanceStats(p) {
+    if (p.id === 'p2') {
+      var sel = selectionStats(p);
+      if (!sel || !sel.totalApplied) return null;
+      return {
+        accepted: sel.totalWin, submitted: sel.totalApplied,
+        rate: sel.totalWin / sel.totalApplied * 100,
+        sub: '결과 확정 ' + sel.decided + '건 ' + pctText(sel.rate)
+      };
+    }
+    var submitted = Number(p.bids || 0), accepted = Number(p.accepted || 0);
+    if (submitted > 0) {
+      return { accepted: accepted, submitted: submitted, rate: accepted / submitted * 100, sub: accepted + ' / ' + submitted + '건' };
+    }
+    return null;
+  }
+
+  function rewardText(p) {
+    var m = projMoney(p);
+    if (p.bidUsd) return usd(p.bidUsd) + ' <small style="font-size:9.5px;color:var(--faint);font-weight:600">입찰</small>';
+    if (!m.received && !m.confirmed && !m.wait && p.points) return money(p.points) + 'P';
+    return money(m.received + m.confirmed + m.wait) + '원';
+  }
+
   function paintProjAnalysis() {
     var rows = DB.projects.map(function (p) {
       var s = projStats(p);
-      var sel = selectionStats(p);
+      var acc = acceptanceStats(p);
       var timeTxt = s.time > 0 ? hhmm(s.time) : '<span class="na">데이터 없음</span>';
+      var aiTxt = p.aiMin ? hhmm(p.aiMin) : '<span class="na">데이터 없음</span>';
       var hourlyTxt = s.hourly != null ? money(s.hourly) + '원' : '<span class="na">—</span>';
-      var selTxt = sel && sel.rate != null ? pctText(sel.rate) : '<span class="na">데이터 없음</span>';
-      var selSub = sel && sel.rate != null ? '결과 확정 ' + sel.decided + '건' : '';
+      var accTxt = acc && acc.rate != null ? pctText(acc.rate) : '<span class="na">데이터 없음</span>';
+      var accSub = acc ? acc.sub : '';
       var payTxt = s.payRate != null ? pctText(s.payRate) : '<span class="na">데이터 없음</span>';
       var paySub = s.payRate != null ? '입금 ' + money(s.m.received) + ' / 확정 ' + money(s.m.confirmed) : '';
-      var open = (s.m.received + s.time > 0) ? ' open' : '';
+      var open = (s.m.received + s.time + s.m.wait + (Number(p.bidUsd) || 0) > 0) ? ' open' : '';
       return '<details class="pcard"' + open + '>' +
         '<summary><div class="sum-l"><b>' + esc(p.no) + ' ' + esc(p.name) + '</b><span>' + esc(p.status) + '</span></div>' +
         '<span class="sum-r">' + projectHighlight(p) + ' <span style="color:var(--faint);font-weight:400">⌄</span></span></summary>' +
         '<div class="grid2">' +
           '<div><span>투입 시간</span><b>' + timeTxt + '</b></div>' +
+          '<div><span>AI 사용량</span><b>' + aiTxt + '</b></div>' +
           '<div><span>순수익 (입금−비용)</span><b>' + money(s.net) + '원</b></div>' +
           '<div><span>시간당 수익</span><b>' + hourlyTxt + '</b></div>' +
-          '<div><span>선정률</span><b>' + selTxt + (selSub ? '<small style="display:block;font-size:9.5px;color:var(--faint);font-weight:500">' + selSub + '</small>' : '') + '</b></div>' +
+          '<div><span>보상 합계</span><b>' + rewardText(p) + '</b></div>' +
+          '<div><span>선정·수락률</span><b>' + accTxt + (accSub ? '<small style="display:block;font-size:9.5px;color:var(--faint);font-weight:500">' + accSub + '</small>' : '') + '</b></div>' +
           '<div><span>지급률</span><b>' + payTxt + (paySub ? '<small style="display:block;font-size:9.5px;color:var(--faint);font-weight:500">' + paySub + '</small>' : '') + '</b></div>' +
-          '<div><span>대기 금액</span><b>' + money(s.m.wait) + '원</b></div>' +
+          '<div><span>대기·입찰</span><b>' + (p.bidUsd ? usd(p.bidUsd) : money(s.m.wait) + '원') + '</b></div>' +
         '</div>' +
-        (sel ? '<p class="note">신청 누적 ' + money(sel.totalApplied) + '건(일일 집계) · 선정 ' + sel.totalWin + '건 · 결과 확정 ' + sel.decided + '건 기준 ' + pctText(sel.rate) + '</p>' : '') +
+        (p.id === 'p2' ? '<p class="note">신청 누적 ' + money(selectionStats(p).totalApplied) + '건(일일 집계) · 선정 ' + selectionStats(p).totalWin + '건</p>' : '') +
         (p.ev ? '<p class="note">기대값 ' + money(p.ev) + '원은 확률을 곱한 추정이라 위 수치에서 제외했어요.</p>' : '') +
+        (p.bidUsd ? '<p class="note">' + esc(p.bidState || '입찰 대기') + ' · bid ' + esc(p.bidId || '') + '</p>' : '') +
       '</details>';
     }).join('');
     $('#projAnalysis').innerHTML = rows;
+  }
+
+  function paintBids() {
+    var b = bidTotals();
+    var el = $('#bidBox');
+    if (!el) return;
+    if (!b.count) { el.innerHTML = '<div class="empty">입찰 중인 과제가 없어요.</div>'; return; }
+    var rows = b.list.map(function (p) {
+      return '<div class="wrow"><div class="l"><b>' + esc(p.name.replace('trybounty.ai — ', '')) + '</b>' +
+        '<span>' + esc(p.bidState || '입찰 대기') + (p.bidId ? ' · ' + esc(p.bidId) : '') + '</span></div>' +
+        '<div class="v">' + usd(p.bidUsd) + '</div></div>';
+    }).join('');
+    el.innerHTML = '<div class="kv">' +
+        '<div><span>입찰 대기 금액</span><b>' + usd(b.usd) + '</b></div>' +
+        '<div><span>입찰 · 수락</span><b>' + b.bids + '건 · ' + b.accepted + '건</b></div>' +
+        '<div><span>수락률</span><b>' + (b.bids ? pctText(b.accepted / b.bids * 100) : '<span class="na">—</span>') + '</b></div>' +
+        '<div><span>지급</span><b><span class="na">—</span></b></div>' +
+      '</div><div style="margin-top:8px">' + rows + '</div>' +
+      '<p class="note">달러 입찰은 입찰 대기로만 표시하고 실제 수익·목표 달성률·원화 대기 합계에 넣지 않아요. 수락과 지급은 의뢰인 승인 뒤에 확인됩니다.</p>';
   }
 
   function paintIncome() {
@@ -2932,6 +3094,7 @@
 
   function paintAnalytics() {
     paintMonths();
+    paintBids();
     paintProjAnalysis();
     paintIncome();
     paintPoints();
@@ -3063,6 +3226,13 @@
       '<div><span>포인트</span><b>' + money(p.points || 0) + 'P</b></div>' +
       '</div>';
     if (p.ev) html += '<div class="evbox">기대값 ' + money(p.ev) + '원 — 확률을 곱한 추정이라 실제 수익·목표 달성률에 넣지 않아요.</div>';
+    if (p.bidUsd) {
+      html += '<div class="linebox" style="margin-top:10px"><b>입찰 · 원화 집계 제외</b>' +
+        '<div style="display:flex;justify-content:space-between;align-items:center"><span>입찰 금액</span><b style="display:inline;font-size:15px;color:var(--ink)">' + usd(p.bidUsd) + '</b></div>' +
+        '<div style="display:flex;justify-content:space-between;align-items:center;margin-top:5px"><span>상태</span><span>' + esc(p.bidState || '입찰 대기') + ' · 입찰 ' + (p.bids || 0) + ' / 수락 ' + (p.accepted || 0) + '</span></div>' +
+        (p.bidId ? '<div style="margin-top:6px;font-size:10.5px;color:var(--muted);word-break:break-all">bid ' + esc(p.bidId) + '</div>' : '') +
+        '</div>';
+    }
     html += '</div>';
 
     html += '<div class="block"><h4>진행</h4>' +
@@ -3104,7 +3274,7 @@
         var s = STAGE[k];
         return '<div class="arow"><div class="l"><b><span class="badge" style="background:' + s.weak + ';color:' + s.color + '">' + s.label + '</span></b>' +
           '<span>' + s.desc + '</span></div></div>';
-      }).join('') + '<p class="note">목표 달성률 = 이번 달 실제 입금 ÷ 목표. 지급 확정·승인 대기·입찰 대기·현물·기대값은 모두 제외합니다.</p></div>' +
+      }).join('') + '<p class="note">목표 달성률 = 이번 달 실제 입금 ÷ 목표. 지급 확정·승인 대기·입찰 대기·현물·기대값은 모두 제외합니다. 달러($) 입찰은 원화 합계와 따로 표시하고 어디에도 합산하지 않아요.</p></div>' +
       '<div class="block"><h4>수행 주체</h4>' + Object.keys(PERF).filter(function (k) { return k !== 'unknown'; }).map(function (k) {
         return '<div class="arow"><div class="l"><b><span class="badge" style="background:#F2F4F6;color:' + PERF[k].color + '">' + PERF[k].label + '</span></b><span>' + PERF[k].note + '</span></div></div>';
       }).join('') + '</div>');
@@ -3125,6 +3295,9 @@
       '<div class="frow">' + field('실제 입금', 'actual', p.actual || 0, 'number') + field('지급 확정', 'expected', p.expected || 0, 'number') + '</div>' +
       '<div class="frow">' + field('승인·입찰 대기', 'pending', p.pending || 0, 'number') + field('현물가', 'goods', p.goods || 0, 'number') + '</div>' +
       '<div class="frow">' + field('포인트', 'points', p.points || 0, 'number') + field('기대값(추정)', 'ev', p.ev || 0, 'number') + '</div>' +
+      '<div class="frow">' + field('입찰 금액(USD)', 'bidUsd', p.bidUsd || 0, 'number') + field('AI 사용(분)', 'aiMin', p.aiMin || 0, 'number') + '</div>' +
+      field('입찰 ID', 'bidId', p.bidId) +
+      '<div class="frow">' + field('입찰·제출 수', 'bids', p.bids || 0, 'number') + field('수락·선정 수', 'accepted', p.accepted || 0, 'number') + '</div>' +
       field('메모', 'memo', p.memo, 'textarea') +
       field('링크', 'link', p.link, 'url') +
       '<p class="form-note">기대값은 확률을 곱한 추정으로, 어떤 합계에도 넣지 않아요.</p>' +
@@ -3250,7 +3423,7 @@
     var rows = [['구분', '프로젝트', '플랫폼', '항목', '상태', '날짜', '금액(원)', '완료', '비고']];
     DB.projects.forEach(function (p) {
       rows.push(['프로젝트', p.no + ' ' + p.name, '', p.name, p.status, p.deadline || '',
-        '실제 ' + p.actual + ' / 확정 ' + p.expected + ' / 대기 ' + p.pending + (p.points ? ' / 포인트 ' + p.points : ''),
+        '실제 ' + p.actual + ' / 확정 ' + p.expected + ' / 대기 ' + p.pending + (p.bidUsd ? ' / 입찰 ' + usd(p.bidUsd) : '') + (p.points ? ' / 포인트 ' + p.points : ''),
         '', '수행 ' + (PERF[p.performer] || PERF.unknown).label + ' | ' + (p.summary || '')]);
     });
     DB.reviews.forEach(function (r) {
@@ -3411,6 +3584,11 @@
     p.ev = num(fd, 'ev');
     p.memo = str(fd, 'memo');
     p.link = str(fd, 'link');
+    p.bidId = str(fd, 'bidId');
+    var bv = num(fd, 'bidUsd'); if (bv > 0) p.bidUsd = bv; else delete p.bidUsd;
+    var am = num(fd, 'aiMin'); if (am > 0) p.aiMin = am; else delete p.aiMin;
+    var bd = num(fd, 'bids'); if (bd > 0) p.bids = bd; else delete p.bids;
+    var ac = num(fd, 'accepted'); if (bd > 0) p.accepted = ac; else delete p.accepted;
     saveDB(); closeSheet(); renderAll(); toast('프로젝트를 저장했어요');
   }
   function saveSchedule(id, fd) {
