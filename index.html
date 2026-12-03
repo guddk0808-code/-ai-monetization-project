@@ -2155,6 +2155,24 @@
       "state": "신청",
       "date": "2026-12-14"
     }
+  ],
+  "deleted": [
+    "a10",
+    "a11",
+    "a12",
+    "a14",
+    "a18",
+    "a51",
+    "a52",
+    "a53",
+    "a54",
+    "a55",
+    "a56",
+    "a57",
+    "a58",
+    "a9",
+    "s27",
+    "s28"
   ]
 }
 </script>
@@ -2411,9 +2429,15 @@
 
   function mergeData(server, local) {
     var out = clone(server);
-    var del = (local && local.deleted) || [];
+    var del = [];
     var delSet = {};
-    del.forEach(function (id) { delSet[id] = 1; });
+    function addDel(id) {
+      if (!id || delSet[id]) return;
+      delSet[id] = 1;
+      del.push(id);
+    }
+    ((server && server.deleted) || []).forEach(addDel);
+    ((local && local.deleted) || []).forEach(addDel);
     ['projects', 'reviews', 'apps', 'schedules', 'income', 'work', 'ai'].forEach(function (k) {
       var sArr = server[k] || [];
       var lArr = (local && local[k]) || [];
@@ -2435,6 +2459,8 @@
       if (local.goal) out.goal = local.goal;
       if (typeof local.cost === 'number') out.cost = local.cost;
       if (typeof local.lesson === 'string') out.lesson = local.lesson;
+      out.deleted = del;
+    } else {
       out.deleted = del;
     }
     return out;
