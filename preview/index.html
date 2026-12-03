@@ -39,8 +39,7 @@
 
   /* header */
   header.top{
-    position:sticky;top:0;z-index:30;background:rgba(242,244,246,.94);
-    -webkit-backdrop-filter:saturate(160%) blur(12px);backdrop-filter:saturate(160%) blur(12px);
+    position:sticky;top:0;z-index:30;background:var(--bg);
     padding:calc(10px + env(safe-area-inset-top)) 18px 6px;
   }
   .top-row{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:34px}
@@ -183,6 +182,8 @@
   .mini.del{color:#E88B8E}
   .note{font-size:11.5px;color:var(--sub);line-height:1.55;margin-top:10px}
   .empty{padding:22px 0;text-align:center;color:var(--muted);font-size:13px}
+  .ghead{font-size:11px;color:var(--muted);font-weight:700;padding:14px 0 5px;border-bottom:1px solid var(--line2);letter-spacing:0}
+  .ghead b{color:var(--red);margin-left:3px}
   .btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:0;border-radius:12px;padding:13px 16px;font-size:14px;font-weight:700;background:var(--blue);color:#fff;min-height:48px}
   .btn:active{filter:brightness(.96)}
   .btn.line{background:#F2F4F6;color:var(--ink2)}
@@ -2558,7 +2559,7 @@
     if (m.wait) return (p.pendingEst ? '≈' : '') + '대기 ' + money(m.wait);
     if (p.goods) return '현물 ' + money(p.goods);
     if (p.points) return money(p.points) + 'P';
-    return '—';
+    return '수익 없음';
   }
   function projectRow(p) {
     var d = p.deadline ? diffDays(p.deadline) : null;
@@ -2640,7 +2641,7 @@
     }
     var rows = keys.map(function (k) {
       var p = PERF[k], v = t[k];
-      var sub = (v.confirmed || v.wait) ? '확정 ' + money(v.confirmed) + ' · 대기 ' + money(v.wait) : '—';
+      var sub = (v.confirmed || v.wait) ? '확정 ' + money(v.confirmed) + ' · 대기 ' + money(v.wait) : '&nbsp;';
       return '<div class="perfrow"><div class="nm"><span class="sq" style="background:' + p.color + '"></span>' + p.label + '</div>' +
         '<div class="amt"><b>' + money(v.received) + '원</b><small>' + sub + '</small></div></div>';
     }).join('');
@@ -2720,7 +2721,7 @@
     DB.schedules.forEach(function (s) { counts[s.cat] = (counts[s.cat] || 0) + 1; });
     var chips = [['all', '전체']].concat(Object.keys(CAT).map(function (k) { return [k, CAT[k].label]; }));
     $('#schedChips').innerHTML = chips.map(function (c) {
-      return '<button class="chip' + (UI.schedFilter === c[0] ? ' on' : '') + '" data-act="sched-filter" data-f="' + c[0] + '">' + c[1] + '<span class="n">' + (counts[c[0]] || 0) + '</span></button>';
+      return '<button class="chip' + (UI.schedFilter === c[0] ? ' on' : '') + '" data-act="sched-filter" data-f="' + c[0] + '">' + c[1] + '<span class="n"> ' + (counts[c[0]] || 0) + '</span></button>';
     }).join('');
 
     var list = DB.schedules.filter(function (s) { return UI.schedFilter === 'all' || s.cat === UI.schedFilter; })
@@ -2730,9 +2731,12 @@
       });
     var todo = list.filter(function (s) { return !s.done; });
     var done = list.filter(function (s) { return s.done; });
+    var past = todo.filter(function (s) { return diffDays(s.date) < 0; });
+    var upcoming = todo.filter(function (s) { return diffDays(s.date) >= 0; });
     var html = '';
-    if (todo.length) html += todo.map(function (s) { return taskRow(s, true); }).join('');
-    else html += '<div class="empty">할 일이 없어요. + 일정으로 추가해 보세요.</div>';
+    if (past.length) html += '<div class="ghead">지난 일정<b>' + past.length + '</b></div>' + past.map(function (s) { return taskRow(s, true); }).join('');
+    if (upcoming.length) html += (past.length ? '<div class="ghead">예정</div>' : '') + upcoming.map(function (s) { return taskRow(s, true); }).join('');
+    if (!todo.length) html += '<div class="empty">할 일이 없어요. + 일정으로 추가해 보세요.</div>';
     if (done.length) {
       html += '<button class="ghost" data-act="done-toggle" style="width:100%;text-align:center;padding:13px 0 4px">완료 ' + done.length + '건 ' + (UI.doneOpen ? '접기' : '보기') + '</button>';
       if (UI.doneOpen) html += done.map(function (s) { return taskRow(s, true); }).join('');
@@ -2835,7 +2839,7 @@
           '<div><span>지급률</span><b>' + payTxt + (paySub ? '<small style="display:block;font-size:9.5px;color:var(--faint);font-weight:500">' + paySub + '</small>' : '') + '</b></div>' +
           '<div><span>대기 금액</span><b>' + money(s.m.wait) + '원</b></div>' +
         '</div>' +
-        (sel ? '<p class="note">신청 누적 ' + money(sel.totalApplied) + '건 · 선정 ' + sel.totalWin + '건(플랫폼 합계) · 결과 확정 ' + sel.decided + '건 기준 ' + pctText(sel.rate) + '</p>' : '') +
+        (sel ? '<p class="note">신청 누적 ' + money(sel.totalApplied) + '건(일일 집계) · 선정 ' + sel.totalWin + '건 · 결과 확정 ' + sel.decided + '건 기준 ' + pctText(sel.rate) + '</p>' : '') +
         (p.ev ? '<p class="note">기대값 ' + money(p.ev) + '원은 확률을 곱한 추정이라 위 수치에서 제외했어요.</p>' : '') +
       '</details>';
     }).join('');
@@ -3017,7 +3021,7 @@
     DB.apps.forEach(function (a) { counts[a.st] = (counts[a.st] || 0) + 1; });
     var chips = [['all', '전체'], ['win', '선정'], ['wait', '대기'], ['lose', '미선정'], ['cancel', '취소']];
     var chipHtml = '<div class="chips">' + chips.map(function (c) {
-      return '<button class="chip' + (UI.appFilter === c[0] ? ' on' : '') + '" data-act="app-filter" data-f="' + c[0] + '">' + c[1] + '<span class="n">' + (counts[c[0]] || 0) + '</span></button>';
+      return '<button class="chip' + (UI.appFilter === c[0] ? ' on' : '') + '" data-act="app-filter" data-f="' + c[0] + '">' + c[1] + '<span class="n"> ' + (counts[c[0]] || 0) + '</span></button>';
     }).join('') + '</div>';
     var order = { win: 0, cancel: 1, wait: 2, lose: 3 };
     var q = UI.appQuery.toLowerCase();
