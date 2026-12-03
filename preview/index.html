@@ -2654,9 +2654,10 @@
       .sort(function (a, b) {
         function score(s) {
           var d = diffDays(s.date);
-          if (d === 0) return 1000;
-          if (d > 0) return 900 - Math.min(d, 30) * 10;
-          return 800 + d * 5;
+          var w = s.cat === 'contest' ? 6 : s.cat === 'income' ? 4 : s.cat === 'review' ? 2 : 0;
+          if (d === 0) return 1000 + w;
+          if (d > 0) return 900 - Math.min(d, 30) * 10 + w;
+          return 800 + d * 5 + w;
         }
         var diff = score(b) - score(a);
         if (diff) return diff;
@@ -3666,9 +3667,7 @@
     navigator.serviceWorker.register('./sw.js').catch(function () {});
   }
 
-  loadRemote().then(function (ok) {
-    if (ok && !pinOn()) toast('data.json 최신 데이터를 반영했어요');
-  });
+  loadRemote();
 })();
 </script>
 </body>
