@@ -109,6 +109,7 @@
   .srow{display:flex;align-items:flex-start;gap:12px;padding:13px 0;border-bottom:1px solid var(--line2);width:100%;background:none;border:0;text-align:left;color:inherit}
   .rows .srow:last-child{border-bottom:0}
   .check{width:22px;height:22px;border-radius:50%;border:1.6px solid #C9CFD8;background:#fff;flex:none;margin-top:1px;position:relative;padding:0}
+  .check::before{content:'';position:absolute;inset:-9px;border-radius:50%}
   .check.on{background:var(--blue);border-color:var(--blue)}
   .check.on::after{content:'';position:absolute;left:6.5px;top:3.5px;width:6px;height:11px;border:2px solid #fff;border-top:0;border-left:0;transform:rotate(42deg)}
   .srow .body{flex:1;min-width:0}
@@ -263,8 +264,8 @@
   .tab.active{color:var(--blue)}
 
   /* toast / lock */
-  .toast{position:fixed;left:50%;bottom:calc(78px + env(safe-area-inset-bottom));transform:translate(-50%,10px);background:rgba(25,31,40,.94);color:#fff;font-size:12.5px;font-weight:600;padding:11px 16px;border-radius:12px;opacity:0;pointer-events:none;transition:.22s;z-index:80;max-width:86vw;text-align:center}
-  .toast.show{opacity:1;transform:translate(-50%,0)}
+  .toast{position:fixed;left:50%;bottom:calc(78px + env(safe-area-inset-bottom));transform:translate(-50%,10px);background:rgba(25,31,40,.94);color:#fff;font-size:12.5px;font-weight:600;padding:11px 16px;border-radius:12px;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .22s, visibility 0s .22s;z-index:80;max-width:86vw;text-align:center}
+  .toast.show{opacity:1;visibility:visible;transform:translate(-50%,0);transition:opacity .22s, visibility 0s}
   .lock{position:fixed;inset:0;z-index:90;background:var(--bg);display:flex;align-items:center;justify-content:center;padding:24px}
   .lock[hidden]{display:none}
   .lock-card{width:100%;max-width:320px;text-align:center}
@@ -435,7 +436,7 @@
   </div>
 </div>
 
-<div class="toast" id="toast">저장했어요</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 <input type="file" id="importFile" accept=".json,application/json" hidden>
 
 <noscript><div style="padding:20px;font-size:14px">이 대시보드는 JavaScript가 필요합니다.</div></noscript>
