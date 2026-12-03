@@ -3135,7 +3135,7 @@
     html += '</div>';
 
     html += '<div class="block"><h4>진행</h4>' +
-      (p.next ? '<div class="linebox"><b>다음 할 일</b>' + esc(p.next) + '</div>' : '') +
+      (p.next ? '<div class="linebox"><b>다음 할 일</b>' + String(p.next).split(' / ').map(function (x) { return '· ' + esc(x.trim()); }).join('<br>') + '</div>' : '') +
       (p.summary ? '<div class="linebox" style="margin-top:8px"><b>요약</b>' + esc(p.summary) + '</div>' : '') +
       '<p class="note">수행 주체 ' + esc(PERF[p.performer || 'unknown'].label) + ' · ' + esc(PERF[p.performer || 'unknown'].note) + '</p></div>';
 
