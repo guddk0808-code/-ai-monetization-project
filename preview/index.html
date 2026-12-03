@@ -226,7 +226,8 @@
   .arow:last-child{border-bottom:0}
   .arow .l{min-width:0;flex:1}
   .arow .l b{display:block;font-size:12.5px;font-weight:600;line-height:1.4;word-break:break-word}
-  .arow .l span{display:block;font-size:10.5px;color:var(--muted);margin-top:2px}
+  .arow .l > span{display:block;font-size:10.5px;color:var(--muted);margin-top:2px}
+  .arow .l .badge{display:inline-flex}
   .arow .r{text-align:right;flex:none;display:flex;flex-direction:column;align-items:flex-end;gap:3px}
   .arow .r .dt{font-size:10px;color:var(--faint)}
   .rev{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--line2)}
@@ -2734,7 +2735,7 @@
     var past = todo.filter(function (s) { return diffDays(s.date) < 0; });
     var upcoming = todo.filter(function (s) { return diffDays(s.date) >= 0; });
     var html = '';
-    if (past.length) html += '<div class="ghead">지난 일정<b>' + past.length + '</b></div>' + past.map(function (s) { return taskRow(s, true); }).join('');
+    if (past.length) html += '<div class="ghead">지난 일정 <b>' + past.length + '</b></div>' + past.map(function (s) { return taskRow(s, true); }).join('');
     if (upcoming.length) html += (past.length ? '<div class="ghead">예정</div>' : '') + upcoming.map(function (s) { return taskRow(s, true); }).join('');
     if (!todo.length) html += '<div class="empty">할 일이 없어요. + 일정으로 추가해 보세요.</div>';
     if (done.length) {
