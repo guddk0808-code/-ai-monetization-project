@@ -3073,7 +3073,11 @@
 
   function appsBlock() {
     var p2 = projectByNo('P-002');
-    var arch = p2 && p2.archivedRejected ? '<p class="note">미선정 확정 ' + p2.archivedRejected + '건은 목록에서 정리했어요. 누적 통계(신청 281·선정 6·결과 확정 20건)에는 그대로 반영됩니다.</p>' : '';
+    var arch = '';
+    if (p2 && p2.archivedRejected) {
+      var as = selectionStats(p2);
+      arch = '<p class="note">미선정 확정 ' + p2.archivedRejected + '건은 목록에서 정리했어요. 누적 통계(신청 ' + money(as.totalApplied) + '·선정 ' + as.totalWin + '·결과 확정 ' + as.decided + '건)에는 그대로 반영됩니다.</p>';
+    }
     return '<details class="fold"><summary>신청·선정 결과 ' + DB.apps.length + '건</summary><div class="fold-body">' +
       arch +
       '<div class="search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg>' +
@@ -3116,7 +3120,7 @@
       '<div><span>실제 입금</span><b>' + money(m.received) + '원</b></div>' +
       '<div><span>지급 확정</span><b>' + money(m.confirmed) + '원</b></div>' +
       '<div><span>승인 대기</span><b>' + money(m.approval) + '원</b></div>' +
-      '<div><span>입찰·공모 대기</span><b>' + money(m.awaiting) + '원</b></div>' +
+      '<div><span>입찰·공모 대기</span><b>' + (p.bidUsd ? usd(p.bidUsd) + '<small style="display:block;font-size:9.5px;color:var(--faint);font-weight:500">USD · 원화 합계 제외</small>' : money(m.awaiting) + '원') + '</b></div>' +
       '<div><span>현물 (물품)</span><b>' + money(p.goods || 0) + '원</b></div>' +
       '<div><span>포인트</span><b>' + money(p.points || 0) + 'P</b></div>' +
       '</div>';
