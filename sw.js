@@ -1,7 +1,7 @@
 /* AI 수익화 프로젝트 — PWA 캐시
    화면(index.html)은 네트워크 우선, data.json은 항상 최신, 나머지는 캐시 우선.
    앱을 새로 배포할 때 CACHE 이름의 버전을 올리면 이전 캐시가 지워집니다. */
-var VERSION = 'aimp-v3-2026-12-03';
+var VERSION = 'aimp-v4-2026-12-10';
 var CACHE = VERSION;
 var ASSETS = ['./', './index.html', './manifest.json', './icon-180.png', './icon-192.png', './icon-512.png', './icon-512-maskable.png'];
 

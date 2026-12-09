@@ -1,7 +1,7 @@
 {
-  "name": "AI 수익화 프로젝트",
-  "short_name": "AI 수익화",
-  "description": "실제 입금·지급 확정·대기·현물을 구분해 보는 개인 수익 대시보드",
+  "name": "체험단 보드",
+  "short_name": "체험단",
+  "description": "체험단·기자단·공공설문 신청을 D-day 중심으로 보는 개인 대시보드",
   "lang": "ko",
   "start_url": "./",
   "scope": "./",
