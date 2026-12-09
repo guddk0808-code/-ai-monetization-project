@@ -2864,7 +2864,7 @@
       '<button class="sum blue" data-go="progress">' +
         '<span class="k">확정 수익</span>' +
         '<span class="v">' + money(m.money.confirmed) + '<small>원</small></span>' +
-        '<span class="s">지급 확정 · 실제 입금 ' + money(m.money.received) + '원</span></button>',
+        '<span class="s">실제 입금 ' + money(m.money.received) + '원' + (m.rate.pfPoints ? ' · 기가팡 ' + esc(m.rate.pfPoints) : '') + '</span></button>',
       '<button class="sum green" data-go="result">' +
         '<span class="k">당첨 성공률</span>' +
         '<span class="v">' + (rate.pct ? (rate.pct < 10 ? rate.pct.toFixed(1) : Math.round(rate.pct)) : 0) + '<small>%</small></span>' +
@@ -2877,7 +2877,7 @@
       '<button class="sum amber" data-go="wait">' +
         '<span class="k">발표 대기</span>' +
         '<span class="v">' + m.waitAll + '<small>건</small></span>' +
-        '<span class="s">' + (nextWait ? '다음 ' + fmtMD(nextWait.date) : '예정 없음') + '</span></button>',
+        '<span class="s">' + (nextWait ? (nextWait.date === m.today ? '오늘 ' + m.todayItems.length + '건 발표' : '다음 ' + fmtMD(nextWait.date)) : '예정 없음') + '</span></button>',
       '<button class="sum violet" data-go="progress">' +
         '<span class="k">진행·리뷰</span>' +
         '<span class="v">' + m.active.length + '<small>건</small></span>' +
@@ -2927,11 +2927,7 @@
         .concat(m.soonItems.map(function (i) { return { t: 'it', d: i.date, o: i }; }));
       rows.sort(function (a, b) { return a.d.localeCompare(b.d); });
       rows.forEach(function (r) {
-        html += r.t === 'ag' ? agendaCard(r.o) :
-          '<div class="item" style="gap:6px">' +
-            '<div class="item-top"><span class="pf">' + esc(r.o.pf) + '</span>' + ddayBadge(r.o.date) + '<span class="spacer"></span><span class="item-date">발표 ' + fmtMD(r.o.date) + '</span></div>' +
-            '<p class="item-name">' + esc(r.o.nm) + '</p>' +
-            (r.o.reward ? '<p class="item-sub">' + esc(r.o.reward) + '</p>' : '') + '</div>';
+        html += r.t === 'ag' ? agendaCard(r.o) : itemCard(r.o);
       });
       html += '</div>';
     }
@@ -2940,8 +2936,10 @@
     /* 이번 주 이후 */
     if (m.laterAg.length) {
       html += '<div class="sect"><div class="sect-h"><h2>이번 주 이후</h2><span class="cnt">' + m.laterAg.length + '건</span></div><div class="list">';
-      m.laterAg.slice(0, 6).forEach(function (g) { html += agendaCard(g); });
-      html += '</div></div>';
+      m.laterAg.slice(0, 10).forEach(function (g) { html += agendaCard(g); });
+      html += '</div>';
+      if (m.laterAg.length > 10) html += '<p class="note">외 ' + (m.laterAg.length - 10) + '건은 발표 대기 탭에서 볼 수 있어요.</p>';
+      html += '</div>';
     }
 
     /* 지난 일정 */
