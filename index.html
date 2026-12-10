@@ -3076,7 +3076,10 @@
     });
     var html = '';
     if (!list.length) {
-      html = emptyBox(q || filter.pf ? '조건에 맞는 신청이 없어요' : '발표 대기 중인 신청이 없어요');
+      html = (q || filter.pf)
+        ? '<div class="empty">조건에 맞는 신청이 없어요' +
+          (filter.pf ? '<br><button data-pf="" style="margin-top:10px;color:#3182F6;font-weight:700;font-size:14px">전체 플랫폼에서 다시 찾기</button>' : '') + '</div>'
+        : emptyBox('발표 대기 중인 신청이 없어요');
     } else {
       var groups = [
         { key: 'today', label: '오늘 발표', test: function (i) { return diffDays(i.date) === 0; } },
