@@ -2831,7 +2831,10 @@
 
     var agenda = (DB.schedules || []).filter(function (s) { return s && !s.done && s.date; })
       .map(function (s) {
-        return { id: s.id, cat: s.cat || 'task', title: s.title || '', date: s.date,
+        var cat = s.cat || 'task';
+        /* 제목이 '선정 발표'인데 입금으로 분류된 항목은 발표로 보여준다 */
+        if (cat === 'income' && /발표/.test(s.title || '')) cat = 'announce';
+        return { id: s.id, cat: cat, title: s.title || '', date: s.date,
                  memo: s.memo || '', project: s.project || '' };
       });
 
